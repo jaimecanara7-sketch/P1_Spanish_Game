@@ -16,9 +16,12 @@ public class GeneradorColeccionables : MonoBehaviour
 
     private int jamonesRecogidos;
     private bool[] puntosOcupados;
+    private GameManager gameManager;
 
     private void Start()
     {
+        gameManager = FindFirstObjectByType<GameManager>();
+
         puntosOcupados = new bool[puntosSpawn.Length];
 
         ActualizarContador();
@@ -54,6 +57,12 @@ public class GeneradorColeccionables : MonoBehaviour
         if (jamonesRecogidos >= objetivoJamones)
         {
             Debug.Log("¡Has conseguido los 50 jamones!");
+
+            if (gameManager != null)
+            {
+                gameManager.FinalizarPartida();
+            }
+
             return;
         }
 

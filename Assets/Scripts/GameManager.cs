@@ -38,6 +38,15 @@ public class GameManager : MonoBehaviour
             FinDePartida();
         }
     }
+    public void FinalizarPartida()
+    {
+        if (partidaTerminada)
+        {
+            return;
+        }
+
+        FinDePartida();
+    }
 
     private void ActualizarCorazones()
     {
