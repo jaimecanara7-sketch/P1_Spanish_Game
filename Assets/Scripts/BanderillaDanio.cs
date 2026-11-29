@@ -17,8 +17,6 @@ public class BanderillaDanio : MonoBehaviour
             haGolpeado = true;
             gameManager.PerderVida();
 
-            Debug.Log("¡El torero ha recibido un golpe!");
-
             Destroy(gameObject);
         }
         else if (!collision.gameObject.CompareTag("Player"))

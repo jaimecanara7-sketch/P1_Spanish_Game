@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using TMPro;
 using System.Collections.Generic;
@@ -52,12 +51,8 @@ public class GeneradorColeccionables : MonoBehaviour
 
         ActualizarContador();
 
-        Debug.Log("Jamones recogidos: " + jamonesRecogidos);
-
         if (jamonesRecogidos >= objetivoJamones)
         {
-            Debug.Log("¡Has conseguido los 50 jamones!");
-
             if (gameManager != null)
             {
                 gameManager.Victoria();
@@ -94,7 +89,6 @@ public class GeneradorColeccionables : MonoBehaviour
 
         if (puntosLibres.Count == 0)
         {
-            Debug.LogWarning("No hay puntos libres para generar jamones.");
             return;
         }
 

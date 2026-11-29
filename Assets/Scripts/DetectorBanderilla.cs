@@ -20,8 +20,6 @@ public class DetectorBanderilla : MonoBehaviour
 
             banderilla.gravityScale = 0.5f;
             banderilla.WakeUp();
-
-            Debug.Log("¡BANDERILLA ACTIVADA!");
         }
     }
 }

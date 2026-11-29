@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -40,8 +39,6 @@ public class GameManager : MonoBehaviour
 
         vidasActuales--;
         ActualizarCorazones();
-
-        Debug.Log("Vidas restantes: " + vidasActuales);
 
         if (vidasActuales <= 0)
         {
@@ -88,7 +85,5 @@ public class GameManager : MonoBehaviour
         }
 
         Time.timeScale = 0f;
-
-        Debug.Log(mensaje);
     }
 }
