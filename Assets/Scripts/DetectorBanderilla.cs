@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class DetectorBanderilla : MonoBehaviour
@@ -15,9 +14,6 @@ public class DetectorBanderilla : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log("Detector: " + other.name +
-                  " | Tag: " + other.tag);
-
         if (other.CompareTag("Player") && !activada)
         {
             activada = true;
@@ -25,7 +21,7 @@ public class DetectorBanderilla : MonoBehaviour
             banderilla.gravityScale = 0.5f;
             banderilla.WakeUp();
 
-            Debug.Log("¡BANDERILLAS ACTIVADAS!");
+            Debug.Log("¡BANDERILLA ACTIVADA!");
         }
     }
 }

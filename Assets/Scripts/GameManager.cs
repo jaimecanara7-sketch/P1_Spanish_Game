@@ -1,12 +1,17 @@
 
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class GameManager : MonoBehaviour
 {
     [Header("Vidas del jugador")]
     [SerializeField] private int vidasIniciales = 3;
     [SerializeField] private Image[] iconosCorazones;
+
+    [Header("Pantalla final")]
+    [SerializeField] private GameObject panelFinal;
+    [SerializeField] private TMP_Text textoResultado;
 
     private int vidasActuales;
     private bool partidaTerminada;
@@ -16,8 +21,13 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        Time.timeScale = 1f;
+
         vidasActuales = vidasIniciales;
         partidaTerminada = false;
+
+        panelFinal.SetActive(false);
+
         ActualizarCorazones();
     }
 
@@ -35,17 +45,18 @@ public class GameManager : MonoBehaviour
 
         if (vidasActuales <= 0)
         {
-            FinDePartida();
+            Derrota();
         }
     }
-    public void FinalizarPartida()
-    {
-        if (partidaTerminada)
-        {
-            return;
-        }
 
-        FinDePartida();
+    public void Victoria()
+    {
+        FinalizarPartida("¡VICTORIA!");
+    }
+
+    public void Derrota()
+    {
+        FinalizarPartida("¡DERROTA!");
     }
 
     private void ActualizarCorazones()
@@ -56,9 +67,17 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    private void FinDePartida()
+    private void FinalizarPartida(string mensaje)
     {
+        if (partidaTerminada)
+        {
+            return;
+        }
+
         partidaTerminada = true;
+
+        textoResultado.text = mensaje;
+        panelFinal.SetActive(true);
 
         AudioManager audioManager =
             FindFirstObjectByType<AudioManager>();
@@ -66,11 +85,10 @@ public class GameManager : MonoBehaviour
         if (audioManager != null)
         {
             audioManager.DetenerMusica();
-            Debug.Log("MUSICA DETENIDA");
         }
 
         Time.timeScale = 0f;
 
-        Debug.Log("¡FIN DE PARTIDA!");
+        Debug.Log(mensaje);
     }
 }

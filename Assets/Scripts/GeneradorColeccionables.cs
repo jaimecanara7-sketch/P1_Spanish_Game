@@ -60,7 +60,7 @@ public class GeneradorColeccionables : MonoBehaviour
 
             if (gameManager != null)
             {
-                gameManager.FinalizarPartida();
+                gameManager.Victoria();
             }
 
             return;
